@@ -1,0 +1,17 @@
+import math
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.io import loadmat
+from scipy.interpolate import RegularGridInterpolator
+from CoolProp.CoolProp import PropsSI
+
+#Local Imports
+from config import Config
+from state import Simulation
+from run import run
+from plots import plot_all, write_csv
+
+sim = run(Simulation(Config()))
+write_csv(sim)
+plot_all(sim)
